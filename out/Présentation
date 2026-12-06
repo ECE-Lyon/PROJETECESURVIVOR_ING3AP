@@ -1,0 +1,51 @@
+Nom provisoire : à définir
+Type : jeu d'aventure et de combat en 2D, vue de dessus
+Langage : C, avec la bibliothèque Allegro 5
+Équipe : 4 étudiants ING3, ECE Lyon
+Contrôles : manette uniquement
+
+Le joueur incarne un personnage qui explore un monde paisible et coloré (type animal crossing) , dans l'esprit d'un village façon Animal Crossing. Il ramasse des ressources (pommes, bois, pierres, fleurs...) et rencontre des personnages non-joueurs (PNJ). Interagir avec un PNJ déclenche un combat au tour par tour, inspiré de Dofus. Les ressources récoltées s'échangent contre des armes de plus en plus puissantes, et la nourriture permet de récupérer ou d'augmenter ses points de vie. La partie peut être sauvegardée et reprise.
+
+
+BOUCLE DE JEU
+
+ Le joueur explore la carte et ramasse des ressources.
+
+ Il rencontre un PNJ et interagit avec lui : un combat démarre.
+
+ S'il gagne, il obtient des récompenses (ressources rares, pièces).
+
+ Il échange ses ressources chez le marchand contre de meilleures armes.
+
+ Il mange pour garder ses points de vie et affronte des PNJ plus forts.
+
+ Il sauvegarde sa progression.
+
+C
+
+Action
+
+Bouton
+
+Se déplacer :
+
+Stick gauche ou croix
+
+Interagir, valider :
+
+Bouton A (ou bouton 1)
+
+Retour, annuler :
+
+Bouton B (ou bouton 2)
+
+Ouvrir l'inventaire :
+
+Bouton X (ou bouton 3)
+
+Pause, menu :
+
+Start
+
+Les numéros de boutons varient selon les manettes, donc ils sont regroupés dans un seul fichier de configuration pour être faciles à modifier. Le clavier sert uniquement pour les tests pendant le développement, et sera désactivé dans la version finale.
+

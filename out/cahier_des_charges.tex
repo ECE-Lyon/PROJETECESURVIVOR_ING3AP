@@ -1,0 +1,320 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\frenchsetup{StandardItemLabels=true}
+\usepackage{csquotes}
+\MakeOuterQuote{"}
+
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem,booktabs,array,longtable,tabularx}
+\usepackage[table]{xcolor}
+
+
+\usepackage{xcolor}
+\definecolor{darkpowderblue}{rgb}{0.0, 0.2, 0.6}
+\definecolor{gamboge}{rgb}{0.89, 0.61, 0.06}
+\definecolor{ece}{RGB}{0, 113, 121}
+\definecolor{verylightgray}{RGB}{240, 240, 240}
+
+
+\usepackage[style=ieee, backend=bibtex]{biblatex}
+\DefineBibliographyStrings{french}{
+    url={[En ligne]. Disponible sur~:},
+    urlseen={Consulté le}
+}
+\setlength\bibitemsep{0.35\baselineskip}
+\addbibresource{bibliographie.bib}
+
+
+\usepackage{titlesec}
+\usepackage{needspace}
+
+
+\titleformat{\section}
+{\fontsize{16}{16}\bfseries\color{ece}}
+{\thesection}
+{1ex}
+{}
+\titlespacing*{\section}
+{0mm}
+{4mm}
+{2mm}
+
+\titleformat{\subsection}
+{\fontsize{14}{14}\bfseries\color{ece}}
+{\thesubsection}
+{1ex}
+{}
+\titlespacing*{\subsection}
+{0.5cm}
+{2mm}
+{2mm}
+
+
+\titleformat{\subsubsection}
+{\fontsize{12}{12}\color{ece}}
+{\thesubsubsection}
+{1ex}
+{}
+\titlespacing*{\subsubsection}
+{1cm}
+{2mm}
+{2mm}
+
+
+\usepackage{fancyhdr}
+\renewcommand{\headrulewidth}{0pt}
+
+\fancypagestyle{main}{
+    \fancyhead[L]{\includegraphics[width=2cm]{images/ece.pdf}}
+    \fancyhead[R]{ING3 Groupe3}
+    \fancyfoot[C]{\thepage}
+}
+\pagestyle{main}
+
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+
+
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[labelfont=bf, justification=centering]{caption}
+\usepackage{floatrow}
+\floatplacement{figure}{H}
+\DeclareFloatVCode{reducespace}{\vspace{-4mm}}
+\floatsetup{postcode=reducespace}
+
+\usepackage{xurl}
+\usepackage[
+    colorlinks=true,
+    linkcolor=.,
+    citecolor=.,
+    urlcolor=darkpowderblue,
+]{hyperref}
+
+
+\begin{document}
+    \begin{titlepage}
+        \centering
+        \vspace*{1cm}
+        \includegraphics[width=5cm]{images/ece.pdf}\par
+        \vspace{1.5cm}
+        \HRule{1.5pt}\par
+        \vspace{0.5cm}
+        {\LARGE\bfseries DOCUMENT DE CONCEPTION\par}
+        \vspace{0.5cm}
+        {\huge\bfseries\textcolor{ece}{ING1 SURVIVOR}\par}
+        {\Large Jeu d'aventure et de combat en 2D\par}
+        \vspace{0.5cm}
+        \HRule{1.5pt}\par
+        \vspace{1cm}
+        {\large ECE Lyon -- ING3 APP\par}
+        \vspace{1cm}
+        {\large\bfseries Équipe\par}
+        \vspace{0.3cm}
+        {\large ATTIA Kenza\\ FOSSE Camille\\ MIHAI Florin\\ PANTIN Isa\par}
+        \vfill
+        {\large Période de réalisation : du 28 septembre au 6 décembre 2026\par}
+    \end{titlepage}
+    \tableofcontents
+    \newpage
+    \section{Présentation du projet}
+    \subsection{Concept général}
+    \textit{ING1 SURVIVOR} est un jeu d'aventure et de combat en deux dimensions, vu de dessus. Le joueur explore un monde inspiré de la vie en première année d'école d'ingénieurs, représenté sous la forme d'un village ou d'un campus. Il collecte des ressources (cahiers, stylos, ordinateurs, cours, cookies, café, etc.) et rencontre des personnages non-joueurs (PNJ) inspirés des professeurs et du personnel administratif de l'ECE. L'interaction avec un PNJ peut déclencher un combat au tour par tour, tandis qu'un marchand permet d'échanger les ressources collectées contre des armes plus puissantes. La nourriture restaure les points de vie et la progression peut être sauvegardée.
+
+    \subsection{Caractéristiques principales}
+    \begin{itemize}
+        \item \textbf{Genre :} aventure, exploration et combat au tour par tour ;
+        \item \textbf{Langage et bibliothèque :} C et Allegro 5 ;
+        \item \textbf{Environnement :} CLion ; \textbf{versions :} Git et GitHub ;
+        \item \textbf{Équipe :} quatre étudiants d'ECE Lyon ;
+        \item \textbf{Contrôles :} manette visée pour la version finale, clavier utilisé pendant le développement et les tests.
+    \end{itemize}
+
+    \section{Objectifs et périmètre}
+    Le but est de réaliser un jeu complet, stable et présentable, tout en mettant en pratique la programmation en C, la gestion d'événements, l'organisation modulaire du code et le travail collaboratif. Les objectifs sont de permettre au joueur de se déplacer sur une carte avec collisions, de collecter des ressources, de gérer un inventaire, de combattre des PNJ, d'améliorer son équipement, d'utiliser des consommables et de sauvegarder sa progression. Une interface permettra de naviguer entre les différents écrans.
+
+    Les fonctionnalités indispensables seront développées en priorité. Les améliorations graphiques et mécaniques ne seront ajoutées que si le socle du jeu est suffisamment stable.
+
+    \section{Boucle de jeu}
+    \begin{enumerate}
+        \item Le joueur explore la carte et ramasse des ressources.
+        \item Il s'approche d'un PNJ et utilise le bouton d'interaction.
+        \item Un combat commence.
+        \item Le joueur choisit une action : attaquer, manger ou tenter de fuir.
+        \item Une victoire permet de récupérer des récompenses.
+        \item Le joueur échange ses ressources contre de meilleures ressources et utilise de la nourriture pour récupérer des points de vie.
+        \item Il poursuit son exploration et peut sauvegarder sa progression.
+    \end{enumerate}
+
+    \section{Conception technique}
+    \subsection{Architecture logicielle}
+    Le code sera séparé en modules pour distinguer l'affichage, les événements, les règles et les données. Cette organisation facilitera le travail en parallèle, les tests et les corrections. La structure envisagée est la suivante :
+    \begin{itemize}
+        \item \texttt{main.c} : initialisation d'Allegro et boucle principale ;
+        \item \texttt{jeu.c}/\texttt{jeu.h} : état courant, transitions entre écrans et coordination des modules ;
+        \item \texttt{joueur.c}/\texttt{joueur.h} : position, déplacement, animation et points de vie ;
+        \item module de carte : chargement de la carte, affichage des tuiles, caméra et collisions ;
+        \item module de ressources/inventaire : ramassage, quantités et utilisation des objets ;
+        \item module de PNJ : placement, caractéristiques et interactions ;
+        \item module de combat : actions, tours, dégâts, victoire et défaite ;
+        \item module de marchand/équipement : achats, coûts et amélioration des armes ;
+        \item module de sauvegarde : écriture et lecture des données de partie ;
+        \item modules d'interface : accueil, pause, réglages, inventaire et combat.
+    \end{itemize}
+    Les noms des fichiers pourront être adaptés à l'organisation réelle du dépôt. Les fichiers d'en-tête \texttt{.h} déclareront les structures et fonctions partagées, les fichiers \texttt{.c} contiendront leur implémentation.
+
+    \subsection{Boucle principale et états}
+    La boucle principale utilisera la file d'événements d'Allegro pour traiter les entrées, les événements de fermeture et les mises à jour périodiques. Un timer permettra de cadencer le jeu. Le programme sera organisé autour de plusieurs états : accueil, exploration, inventaire, combat, échange, pause/réglages et fin de partie. Chaque état aura ses propres fonctions d'affichage et de gestion des événements. La boucle principale appellera les fonctions associées à l'état courant, afin d'éviter de mélanger les commandes des menus avec celles de l'exploration ou du combat.
+
+    \subsection{Carte, déplacement et caméra}
+    La carte sera composée de tuiles régulières représentant le sol, les murs, les chemins et les salles. Dans une première version, elle pourra être stockée dans un fichier texte où chaque caractère ou valeur correspond à un type de tuile. Le programme chargera les données puis associera chaque valeur à un élément graphique.
+
+    Le déplacement sera d'abord développé au clavier pour simplifier les essais, puis relié au stick analogique ou à la croix directionnelle. Les collisions empêcheront le joueur de traverser les murs et les obstacles. Pour donner l'impression que le personnage reste au centre de l'écran, le programme calculera un décalage entre sa position dans le monde et le centre de la fenêtre. La carte et les objets seront dessinés en tenant compte de ce décalage. Les limites du monde devront être vérifiées pour éviter d'afficher des zones inexistantes.
+
+    \subsection{Ressources et inventaire}
+    Chaque ressource sera définie par des données simples : identifiant, nom, catégorie et éventuellement valeur ou effet. Les objets posés sur la carte auront une position. Lors du ramassage, le programme vérifiera que l'objet est disponible, l'ajoutera à l'inventaire puis le retirera de la carte. L'inventaire affichera les objets et leurs quantités sous forme de grille. L'utilisation d'un consommable diminuera sa quantité et appliquera son effet. La réapparition des ressources est une option secondaire, à ajouter après validation du ramassage de base.
+
+    \subsection{Points de vie et nourriture}
+    Le joueur et les PNJ disposeront de points de vie actuels et d'un maximum. Un aliment restaurera une quantité définie de points de vie, sans dépasser ce maximum. Certains objets rares pourront augmenter durablement le maximum si le calendrier le permet. Les valeurs des aliments seront regroupées dans des données facilement modifiables. En combat, manger consommera un tour.
+
+    \subsection{PNJ et interactions}
+    Chaque PNJ aura un nom, un niveau, des points de vie, une puissance d'attaque et des récompenses. Sa position sur la carte permettra de vérifier la proximité du joueur. Lorsque le joueur est à portée et appuie sur le bouton d'action, le type du PNJ déterminera le comportement : démarrer un combat ou ouvrir l'interface du marchand. L'état des PNJ vaincus sera conservé afin d'éviter de relancer automatiquement le même combat, sauf si un système de réapparition est retenu.
+
+    \subsection{Combats au tour par tour}
+    L'écran de combat affichera les deux combattants, leurs barres de vie et les actions disponibles. À chaque tour, le joueur pourra attaquer, manger ou fuir. Si le combat continue, le PNJ ripostera. Les dégâts dépendront notamment de la puissance de l'arme, avec éventuellement une petite variation aléatoire. Le calcul des dégâts sera isolé dans une fonction pour pouvoir être testé et équilibré indépendamment de l'affichage.
+
+    Lorsque les points de vie d'un combattant atteindront zéro, le combat prendra fin. Une victoire ajoutera les récompenses à l'inventaire ; une défaite ramènera le joueur à un point de repos ou à une position définie, avec une pénalité limitée. Le combat tactique sur une grille, plus complexe, restera une amélioration facultative.
+
+    \subsection{Equipement}
+    Les règles de prix et de dégâts seront regroupées dans des données afin de faciliter l'équilibrage. L'amélioration d'une arme suivra ce principe : vérifier les ressources, les retirer puis augmenter la puissance.
+
+    \subsection{Interface et commandes}
+    L'interface affichera les informations utiles : points de vie, arme équipée, inventaire, messages de ramassage et résultats de combat. Les menus seront dessinés avec Allegro 5 et utiliseront une présentation cohérente. Les commandes seront centralisées afin que les règles du jeu ne dépendent pas directement du périphérique utilisé.
+    \begin{center}
+        \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5cm}X}
+            \toprule
+            \textbf{Action} & \textbf{Commande prévue}\\\midrule
+            Se déplacer & Z,Q,S,D directionnelle ; clavier pendant les tests\\
+            Interagir / valider & Bouton E ; touche clavier provisoire\\
+            Retour / annuler & Bouton B ; touche clavier provisoire\\
+            Ouvrir l'inventaire & Bouton X ou bouton associé\\
+            Pause / menu & Bouton Start\\bottomrule
+        \end{tabularx}
+    \end{center}
+    Les correspondances exactes seront confirmées lors des essais sur la manette disponible.
+
+    \subsection{Sauvegarde et chargement}
+    La progression sera enregistrée dans un fichier local, dans un format simple à lire et à écrire en C, par exemple un fichier texte structuré. La sauvegarde devra conserver la position du joueur, ses points de vie, son inventaire, son arme équipée, les PNJ vaincus et les objets déjà ramassés. Au chargement, le programme vérifiera l'existence et la cohérence du fichier. Si la sauvegarde est absente ou invalide, le jeu devra proposer de démarrer une nouvelle partie plutôt que de s'arrêter brutalement.
+
+    \section{Priorisation des fonctionnalités}
+    \subsection{Version minimale indispensable}
+    \begin{itemize}
+        \item menu principal et accès à l'exploration ;
+        \item déplacement, carte, caméra et collisions ;
+        \item collecte d'au moins une ressource et inventaire simple ;
+        \item au moins un PNJ et un combat fonctionnel au tour par tour ;
+        \item gestion des points de vie et d'une récompense ;
+        \item sauvegarde et chargement de base ;
+        \item transitions entre les écrans et fermeture correcte du jeu.
+    \end{itemize}
+    \subsection{Fonctionnalités avancées}
+    \begin{itemize}
+        \item plusieurs ressources et PNJ de niveaux différents ;
+        \item amélioration des armes ;
+        \item aliments qui augmentent le maximum de points de vie ;
+        \item cycle jour/nuit et réapparition des ressources ;
+        \item animations, sons et musique ;
+        \item boss final et combats tactiques.
+    \end{itemize}
+
+    \section{Planning prévisionnel de réalisation}
+    Le planning couvre la période du 28 septembre au 4 décembre 2026. Les dates sont prévisionnelles et pourront être ajustées en fonction des difficultés rencontrées. Les fonctions indispensables seront prioritaires en cas de retard.
+    \small
+    \begin{longtable}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{8cm}}
+        \toprule
+        \textbf{Période} & \textbf{Étape} & \textbf{Travaux et résultat attendu}\\\midrule
+        \endfirsthead
+        \toprule
+        \textbf{Période} & \textbf{Étape} & \textbf{Travaux et résultat attendu}\\\midrule
+        \endhead
+        28 septembre -- 4 octobre & Cadrage et conception & Définir le concept, les règles, les priorités et l'architecture. Répartir le travail, créer le dépôt GitHub et configurer CLion/Allegro.\\\midrule
+        5 -- 11 octobre & Socle technique et interface & Mettre en place la fenêtre, la boucle principale, la gestion des événements et les états du jeu. Créer le menu principal et vérifier la compilation.\\\midrule
+        12 -- 18 octobre & Déplacement et carte & Implémenter les déplacements au clavier, la carte de test et les collisions. Préparer le calcul de la caméra.\\\midrule
+        19 -- 25 octobre & Caméra et collecte & Stabiliser la caméra, afficher les objets, gérer le ramassage et créer une première version de l'inventaire.\\\midrule
+        26 octobre -- 1\textsuperscript{er} novembre & PNJ et interactions & Placer les PNJ, gérer la proximité et l'action d'interaction, distinguer les adversaires du marchand.\\\midrule
+        2 -- 8 novembre & Combat minimal & Créer l'écran de combat, les points de vie, les actions attaquer/manger/fuir, la riposte et les conditions de victoire/défaite.\\\midrule
+        9 -- 15 novembre & Récompenses et échanges & Ajouter les récompenses, les consommables et une première interface de marchand pour acheter une arme.\\\midrule
+        16 -- 22 novembre & Sauvegarde et menus & Enregistrer et recharger une partie, compléter les menus et les transitions entre les écrans.\\\midrule
+        23 -- 29 novembre & Manette et améliorations & Tester la manette, corriger les bugs prioritaires et ajouter des sons, animations ou fonctions avancées si le socle est stable.\\\midrule
+        30 novembre -- 4 décembre & Intégration et validation & Intégrer les modules, effectuer les tests complets, corriger les problèmes bloquants et finaliser le rapport et la démonstration.\\\bottomrule
+    \end{longtable}
+    \normalsize
+
+    \subsection{Jalons de validation}
+    \begin{itemize}
+        \item \textbf{11 octobre :} le programme compile et le menu principal est accessible
+        \item \textbf{25 octobre :} le joueur explore la carte et collecte des objets
+        \item \textbf{8 novembre :} un combat complet peut être gagné ou perdu
+        \item \textbf{22 novembre :} une partie peut être sauvegardée puis chargée
+        \item \textbf{29 novembre :} les commandes principales sont testées à la manette, ou une solution de repli est documentée
+        \item \textbf{4 décembre :} une version intégrée, testée et présentable est disponible
+    \end{itemize}
+
+    \subsection{Organisation du travail et suivi}
+    L'équipe fera régulièrement le point sur l'avancement et les difficultés. Les changements seront partagés par commits Git réguliers, avec des messages explicites. Chaque fonctionnalité sera compilée et testée séparément, puis vérifiée avec les modules déjà intégrés. La dernière semaine sera réservée en priorité aux corrections et à la préparation de la démonstration, plutôt qu'à l'ajout de fonctionnalités risquées.
+
+    \section{Stratégie de test}
+    Les tests seront réalisés au fur et à mesure du développement, puis répétés après l'intégration des modules.
+    \begin{center}
+        \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.5cm}X}
+            \toprule
+            \textbf{Élément} & \textbf{Vérifications prévues}\\\midrule
+            Compilation et démarrage & Le projet compile, la fenêtre s'ouvre et se ferme correctement et les ressources nécessaires sont chargées.\\
+            Déplacement et collisions & Le joueur répond aux commandes, ne traverse pas les murs et la caméra suit correctement son déplacement.\\
+            Collecte et inventaire & L'objet ramassé disparaît de la carte, la quantité augmente et l'utilisation met les données à jour.\\
+            Interactions et combat & Le bon écran s'ouvre, les tours s'enchaînent, les dégâts sont appliqués et la fin du combat est détectée.\\
+            Equipement n'est possible que si les ressources sont suffisantes, l'inventaire est mis à jour.\\
+            Sauvegarde & Une partie rechargée conserve les principales données de progression.\\
+            Manette & Les boutons déclenchent les actions attendues et les menus restent utilisables.\\
+            Parcours complet & Le joueur peut explorer, combattre, recevoir une récompense et reprendre une sauvegarde sans blocage.\\\bottomrule
+        \end{tabularx}
+    \end{center}
+
+    \section{Contraintes techniques et risques}
+    \subsection{Contraintes}
+    \begin{itemize}
+        \item développement en C avec Allegro 5 et compilation dans CLion
+        \item code réparti en modules \texttt{.c} et \texttt{.h}
+        \item partage du code et suivi des versions avec Git/GitHub
+        \item graphismes créés par l'équipe ou issus de ressources libres de droits. Les sprites extraits de jeux commerciaux ne seront pas réutilisés
+    \end{itemize}
+
+    \subsection{Risques et mesures prévues}
+    \begin{itemize}
+        \item \textbf{Retard sur la carte ou la caméra :} commencer avec une petite carte de test
+        \item \textbf{Difficultés d'intégration :} définir tôt les structures et interfaces entre modules, compiler régulièrement la branche commune
+        \item \textbf{Combat trop complexe :} livrer d'abord un combat simple avec un menu d'actions, garder le combat tactique comme option
+        \item \textbf{Manette non reconnue :} conserver les commandes clavier pendant le développement et documenter une solution de repli
+        \item \textbf{Sauvegarde instable :} tester tôt l'écriture et la lecture d'un fichier simple
+        \item \textbf{Temps insuffisant :} prioriser la jouabilité, la stabilité et les livrables obligatoires.
+    \end{itemize}
+
+    \section{Livrables attendus}
+    \begin{itemize}
+        \item le code source complet, versionné sur GitHub
+        \item un jeu compilable et jouable, avec les commandes prévues et une solution de repli si nécessaire
+        \item les fichiers de données et ressources indispensables à l'exécution
+        \item le rapport de conception en LaTeX
+        \item une démonstration du parcours principal et des fonctionnalités réalisées.
+    \end{itemize}
+
+    \section{Conclusion}
+    La conception d'\textit{ING1 SURVIVOR} repose sur une réalisation progressive : établir un socle technique fiable, ajouter l'exploration et les interactions, puis intégrer le combat, la progression et la sauvegarde. Le découpage en modules doit permettre aux membres de l'équipe de travailler en parallèle tout en limitant les conflits d'intégration. Le planning réserve les derniers jours aux tests et aux corrections. Les fonctionnalités avancées resteront conditionnées à l'achèvement de la version minimale afin de disposer au début du mois de décembre d'un jeu cohérent, jouable et présentable.
+
+
+\end{document}
