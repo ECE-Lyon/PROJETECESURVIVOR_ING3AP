@@ -1,32 +1,5 @@
 # ECE Survivor - ING3 APP
 
-Jeu d'aventure en vue de dessus, écrit en C avec la bibliothèque Allegro 5.
-
-Le joueur incarne un étudiant ingénieur qui doit valider son année en récupérant **60 crédits ECTS**. Pour cela, il accomplit trois quêtes dans le bâtiment de l'école. Le score est le **temps** mis pour finir le jeu : plus il est court, meilleur il est.
-
-## Déroulement d'une partie
-
-1. Le joueur commence devant la citadelle. Le chrono démarre dès qu'il entre dans le bâtiment.
-2. **Bastien**, à l'accueil, lui demande de retrouver son kit d'électronique dans la salle informatique.
-3. Bastien l'envoie ensuite aider **M. Fonton** au 2ᵉ étage, qui lui confie le projet du **DrawBot** (salle 201). Ce mini-jeu consiste à esquiver 10 kits qui tombent.
-4. La dernière quête est un **combat de questions contre Hamzeh** (salle 301). Une mauvaise réponse, ou une fuite, fait perdre le combat.
-5. Avec 60 ECTS, le joueur retourne voir Bastien : c'est la victoire, et son temps entre dans le classement des 10 meilleurs.
-
-## Commandes
-
-| Touche | Action |
-|---|---|
-| Z / Q / S / D | Se déplacer |
-| E | Parler, ouvrir un portillon, ramasser, utiliser |
-| E ou Espace | Phrase suivante d'un dialogue |
-| 1 à 9 | Choisir un étage dans l'ascenseur |
-| Échap | Menu pause (reprendre, sauvegarder, scores, règles, quitter) |
-| C | Mode debug : afficher les collisions |
-
-## Compilation
-
-Le projet se compile avec CMake (`CMakeLists.txt`) et Allegro 5. Les images et les sons se trouvent dans `imageJeu/`. Les scores et les sauvegardes sont enregistrés dans `donnee.txt`.
-
 ## Répartition du travail
 
 | Membre | Partie | Fichiers |
